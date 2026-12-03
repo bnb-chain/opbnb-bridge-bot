@@ -4,10 +4,10 @@ services:
   mysql:
     image: mysql:latest
     environment:
-      - MYSQL_ROOT_PASSWORD=db_password
+      - "MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD before starting the Bridge Bot services}"
       - MYSQL_DATABASE=db_name
       - MYSQL_USER=db_username
-      - MYSQL_PASSWORD=db_password
+      - "MYSQL_PASSWORD=${MYSQL_PASSWORD:?Set MYSQL_PASSWORD before starting the Bridge Bot services}"
     command: --default-authentication-plugin=mysql_native_password
     ports:
       - "3306:3306"
@@ -34,7 +34,7 @@ services:
     restart: unless-stopped
     environment:
       - GF_SECURITY_ADMIN_USER=admin
-      - GF_SECURITY_ADMIN_PASSWORD=grafana
+      - "GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_ADMIN_PASSWORD:?Set GRAFANA_ADMIN_PASSWORD before starting the Bridge Bot services}"
     volumes:
       - ./grafana:/etc/grafana/provisioning/datasources
 

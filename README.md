@@ -45,11 +45,23 @@ references
 
 ### Getting Started at opBNB testnet
 
-1. Prepare a MySQL database
+1. Set `MYSQL_ROOT_PASSWORD`, `MYSQL_PASSWORD`, and `GRAFANA_ADMIN_PASSWORD` in your shell or in a local `docker/.env` file. Fill in a separate password for each entry.
 
-```
-docker-compose up -d
-```
+   ```dotenv
+   MYSQL_ROOT_PASSWORD=
+   MYSQL_PASSWORD=
+   GRAFANA_ADMIN_PASSWORD=
+   ```
+
+   Start the services from the `docker/` directory. Compose exits with an error if any password is missing or empty.
+
+   ```sh
+   cd docker
+   docker-compose up -d
+   cd ..
+   ```
+
+   Use the value of `MYSQL_PASSWORD` as the database password in the bot configuration. For an existing deployment, change the account passwords in MySQL and Grafana directly.
 
 2. Compile the off-chain bot and output the artifact to `./bot`
 
